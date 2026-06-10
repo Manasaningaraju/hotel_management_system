@@ -1,0 +1,140 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Luxury Hotel</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            <i class="fa-solid fa-hotel"></i>
+            <h1>Luxury Hotel</h1>
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="/">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="/rooms/">
+                    <i class="fa-solid fa-bed"></i>
+                    Rooms
+                </a>
+            </li>
+
+            <li>
+                <a href="/booking/">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Booking
+                </a>
+            </li>
+
+            <li>
+                <a href="/booking-list/">
+                    <i class="fa-solid fa-list"></i>
+                    Bookings
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/">
+                    <i class="fa-solid fa-user-shield"></i>
+                    Admin
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-box">
+                <h2>Luxury Hotel</h2>
+                <p>
+                    Experience premium comfort and luxury
+                    with world-class hotel services.
+                </p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+
+                <a href="/">Home</a>
+                <a href="/rooms/">Rooms</a>
+                <a href="/booking/">Booking</a>
+                <a href="/booking-list/">Bookings</a>
+            </div>
+
+            <div class="footer-box">
+                <h3>Contact</h3>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Bangalore, India
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +91 9876543210
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    luxuryhotel@gmail.com
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 Luxury Hotel | All Rights Reserved
+            </p>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

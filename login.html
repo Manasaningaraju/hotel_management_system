@@ -1,0 +1,134 @@
+<!-- login.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:#eef2f7;
+    font-family:'Segoe UI';
+}
+
+.login-container{
+    width:400px;
+    margin:80px auto;
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.login-container h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#111827;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:20px;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    font-weight:600;
+    color:#374151;
+}
+
+.form-group input{
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 5px rgba(37,99,235,0.3);
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:#1d4ed8;
+}
+
+.extra-links{
+    text-align:center;
+    margin-top:20px;
+}
+
+.extra-links a{
+    text-decoration:none;
+    color:#2563eb;
+    font-size:14px;
+}
+
+.error-msg{
+    color:red;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+</style>
+
+<div class="login-container">
+
+    <h1>Hotel Login</h1>
+
+    {% if error %}
+        <div class="error-msg">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Enter Username"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter Password"
+                   required>
+        </div>
+
+        <button type="submit"
+                class="login-btn">
+
+            Login
+
+        </button>
+
+    </form>
+
+    <div class="extra-links">
+        <a href="#">Forgot Password?</a>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+table{
+    width:90%;
+    margin:auto;
+    border-collapse:collapse;
+    margin-top:40px;
+}
+
+th{
+    background:#111827;
+    color:white;
+    padding:14px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border:1px solid #ddd;
+}
+
+.delete-btn{
+    background:red;
+    color:white;
+    padding:8px 14px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+</style>
+
+<h1 align="center">Booking List</h1>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Check In</th>
+    <th>Check Out</th>
+    <th>Room</th>
+    <th>Action</th>
+</tr>
+
+{% for booking in bookings %}
+
+<tr>
+
+    <td>{{ booking.id }}</td>
+    <td>{{ booking.customer_name }}</td>
+    <td>{{ booking.customer_email }}</td>
+    <td>{{ booking.check_in }}</td>
+    <td>{{ booking.check_out }}</td>
+    <td>{{ booking.room_number }}</td>
+
+    <td>
+        <a href="{% url 'delete_booking' booking.id %}"
+           class="delete-btn">
+           Delete
+        </a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
